@@ -8,7 +8,7 @@ const draw = (world) => {
     balls.forEach((ball) => r.DrawCircleV(ball, ball.radius, ball.color));
 };
 
-const dropBall = ({ balls }, gap) => {
+const dropBall = ({ balls }) => {
     const x = r.GetRandomValue(100, 300);
     const y = r.GetRandomValue(-10, 10);
     const radius = 10;
@@ -28,7 +28,7 @@ const update = (world) => {
     balls.forEach((ball) => (ball.y += 3));
 
     if (shouldABallBeDropped(gap, world.balls.toReversed())) {
-        dropBall(world, gap);
+        dropBall(world);
     }
 
     if (hasBallLeftScreen(balls, screen)) {
