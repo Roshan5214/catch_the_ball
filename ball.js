@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const create = (x, y, radius, color) => ({ x, y, radius, color });
+const create = (x, y) => ({ x, y, radius: 10, color: r.RED });
 
 const draw = ({ balls }) => {
     balls.forEach((ball) => r.DrawCircleV(ball, ball.radius, ball.color));
@@ -8,31 +8,33 @@ const draw = ({ balls }) => {
 
 const dropBall = (balls) => {
     const x = r.GetRandomValue(100, 300);
-    const y = r.GetRandomValue(-10, 10);
-    const radius = 10;
+    const y = -5;
+    const newBall = create(x, y);
 
-    balls.push(create(x, y, radius, r.RED));
+    return [...balls, newBall];
 };
 
-const shouldABallBeDropped = (gap, [{ y }]) => gap - y < 0 && gap - y > -15;
+const shouldABallBeDropped = (gap, { y = 0 }) => gap - y <= 0;
 
 const hasBallLeftScreen = ([{ y, radius }], { HEIGHT: screenHeight }) =>
     y - radius > screenHeight;
 
 const update = (world) => {
-    const { balls, screen } = world;
-    const gap = r.GetRandomValue(150, 200);
+    const { balls, screen, gap, ballVelocity } = world;
 
-    balls.forEach((ball) => (ball.y += 3));
+    balls.forEach((ball) => (ball.y += ballVelocity));
 
-    if (shouldABallBeDropped(gap, balls.toReversed())) {
-        dropBall(balls);
+    if (shouldABallBeDropped(gap.next, balls.at(-1))) {
+        world.balls = dropBall(balls);
+        gap.next = r.GetRandomValue(gap.min, gap.max);
     }
 
     if (hasBallLeftScreen(balls, screen)) {
         balls.shift();
-        world.ballsFallDown += 1;
+        world.ballsFallDown--;
     }
+
+    return world;
 };
 
 module.exports = { create, draw, update };
