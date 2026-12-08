@@ -19,8 +19,9 @@ const shouldABallBeDropped = (gap, [{ y }]) => gap - y < 0 && gap - y > -15;
 const hasBallLeftScreen = ([{ y, radius }], { HEIGHT: screenHeight }) =>
     y - radius > screenHeight;
 
-const update = ({ balls, screen }) => {
-    const gap = r.GetRandomValue(100, 150);
+const update = (world) => {
+    const { balls, screen } = world;
+    const gap = r.GetRandomValue(150, 200);
 
     balls.forEach((ball) => (ball.y += 3));
 
@@ -30,6 +31,7 @@ const update = ({ balls, screen }) => {
 
     if (hasBallLeftScreen(balls, screen)) {
         balls.shift();
+        world.ballsFallDown += 1;
     }
 };
 
