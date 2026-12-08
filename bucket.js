@@ -1,7 +1,16 @@
 const r = require("raylib");
 
-const create = (x, y, radius, startAngle, endAngle, segments, color) => {
-    return { x, y, radius, startAngle, endAngle, segments, color };
+const create = (x, y) => {
+    return {
+        x,
+        y,
+        radius: 50,
+        startAngle: 270,
+        endAngle: 450,
+        segments: 20,
+        color: r.BLUE,
+        velocity: 3,
+    };
 };
 
 const draw = ({ bucket }) => {
@@ -10,12 +19,14 @@ const draw = ({ bucket }) => {
     r.DrawCircleSector(bucket, radius, startAngle, endAngle, segments, color);
 };
 
-const moveLeft = ({ x }) => (x - 3 <= 50 ? x : x - 3);
+const moveLeft = ({ x, radius, velocity }) =>
+    x - velocity <= 0 + radius ? x : x - velocity;
 
-const moveRight = ({ x }) => (x + 3 >= 350 ? x : x + 3);
+const moveRight = ({ x, radius, velocity }, { WIDTH: screenWidth }) =>
+    x + velocity >= screenWidth - radius ? x : x + velocity;
 
-const update = ({ bucket }, action) => {
-    bucket.x = action(bucket);
+const update = ({ bucket, screen }, action) => {
+    bucket.x = action(bucket, screen);
 };
 
 module.exports = { create, draw, update, moveLeft, moveRight };
