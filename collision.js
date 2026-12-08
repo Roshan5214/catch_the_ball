@@ -1,6 +1,7 @@
-const collision = (circle, semiCircle) =>
-    circle.y - circle.radius >= semiCircle.y &&
-    circle.x - circle.radius >= semiCircle.x - semiCircle.radius &&
-    circle.x + circle.radius <= semiCircle.x + semiCircle.radius;
+const didBallFallInBucket = (ball, bucket) =>
+    ball.y - ball.radius >= bucket.y &&
+    ball.x - ball.radius >= bucket.x - bucket.radius &&
+    ball.x + ball.radius <= bucket.x + bucket.radius &&
+    ball.y + ball.radius <= bucket.y + bucket.radius;
 
-module.exports = { collision };
+module.exports = { didBallFallInBucket };
