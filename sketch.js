@@ -11,6 +11,7 @@ const {
     moveLeft,
     moveRight,
 } = require("./bucket");
+const { collision } = require("./collision");
 
 const running = () => !r.WindowShouldClose();
 
@@ -29,16 +30,40 @@ const setup = () => {
     r.InitWindow(WIDTH, HEIGHT, TITLE);
     r.SetTargetFPS(FPS);
 
-    return { screen: { WIDTH, HEIGHT, TITLE, FPS }, balls, bucket };
+    return {
+        screen: { WIDTH, HEIGHT, TITLE, FPS },
+        balls,
+        bucket,
+        isGameOver: false,
+        score: 0,
+        ballsFallDown: 0,
+    };
 };
 
 const update = (world) => {
+    if (world.isGameOver) return;
+
     updateBalls(world);
+
+    if (world.ballsFallDown >= 3) world.isGameOver = true;
 
     if (r.IsKeyPressed(r.KEY_LEFT) || r.IsKeyDown(r.KEY_LEFT))
         updateBucket(world, moveLeft);
     if (r.IsKeyPressed(r.KEY_RIGHT) || r.IsKeyDown(r.KEY_RIGHT))
         updateBucket(world, moveRight);
+
+    if (collision(world.balls[0], world.bucket)) {
+        world.score += 1;
+        world.balls.shift();
+    }
+};
+
+const drawScore = (score) => {
+    r.DrawText(`SCORE: ${score}`, 250, 30, 20, r.RED);
+};
+
+const drawGameOver = () => {
+    r.DrawText("GAME OVER!!!", 50, 100, 40, r.YELLOW);
 };
 
 const draw = (world) => {
@@ -47,6 +72,9 @@ const draw = (world) => {
 
     drawBalls(world);
     drawBucket(world);
+
+    drawScore(world.score);
+    if (world.isGameOver) drawGameOver();
 
     r.EndDrawing();
 };
