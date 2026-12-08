@@ -1,6 +1,11 @@
 const r = require("raylib");
 
-const create = (x, y) => ({ x, y, radius: 10, color: r.RED });
+const create = (x, y) => ({
+    x,
+    y,
+    radius: 10,
+    color: { r: 6, g: 214, b: 160, a: 255 },
+});
 
 const draw = ({ balls }) => {
     balls.forEach((ball) => r.DrawCircleV(ball, ball.radius, ball.color));

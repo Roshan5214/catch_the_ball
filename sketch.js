@@ -37,6 +37,7 @@ const setup = () => {
         ballsFallDown: 3,
         gap: { min: 150, max: 200, next: 160 },
         ballVelocity: 3,
+        bgColor: { r: 23, g: 26, b: 53, a: 255 },
     };
 };
 
@@ -57,16 +58,21 @@ const update = (world) => {
 };
 
 const drawScore = (score) => {
-    r.DrawText(`SCORE: ${score}`, 250, 30, 20, r.RED);
+    r.DrawText(`SCORE: ${score}`, 250, 30, 20, {
+        r: 255,
+        g: 255,
+        b: 255,
+        a: 255,
+    });
 };
 
 const drawGameOver = () => {
-    r.DrawText("GAME OVER!!!", 50, 100, 40, r.YELLOW);
+    r.DrawText("GAME OVER!!!", 50, 100, 40, { r: 255, g: 77, b: 109, a: 255 });
 };
 
 const draw = (world) => {
     r.BeginDrawing();
-    r.ClearBackground(r.BLACK);
+    r.ClearBackground(world.bgColor);
 
     drawBalls(world);
     drawBucket(world);

@@ -8,7 +8,7 @@ const create = (x, y) => {
         startAngle: 270,
         endAngle: 450,
         segments: 20,
-        color: r.BLUE,
+        color: { r: 52, g: 58, b: 101, a: 255 },
         velocity: 3,
     };
 };
