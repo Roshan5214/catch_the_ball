@@ -8,37 +8,44 @@ const create = () => ({
     velocity: 3,
 });
 
-const draw = (balls) => {
-    balls.forEach((ball) => r.DrawCircleV(ball, ball.radius, ball.color));
-};
+const drawBall = (ball) => r.DrawCircleV(ball, ball.radius, ball.color);
 
-const dropBall = (balls) => {
+const draw = (balls) => balls.forEach(drawBall);
+
+const addNewBall = (balls) => {
     const newBall = create();
 
     return [...balls, newBall];
 };
 
-const shouldABallBeDropped = (gap, { y = 0 }) => gap - y <= 0;
+const shouldCreateABall = (ballSpacing, { y = 0 }) => ballSpacing - y <= 0;
 
 const hasBallLeftScreen = ([ball], { height: screenHeight }) =>
     ball.y - ball.radius > screenHeight;
 
+const createNextBallPosition = (ballSpacing) =>
+    (ballSpacing.current = r.GetRandomValue(ballSpacing.min, ballSpacing.max));
+
+const updateBall = (ball) => (ball.y += ball.velocity);
+
 const update = (world) => {
-    const { balls, screen, gap, gameState } = world;
+    const { balls, screen, ballSpacing, gameState } = world;
 
-    balls.forEach((ball) => (ball.y += ball.velocity));
+    balls.forEach(updateBall);
 
-    if (shouldABallBeDropped(gap.current, balls.at(-1))) {
-        world.balls = dropBall(balls);
-        gap.current = r.GetRandomValue(gap.min, gap.max);
+    if (shouldCreateABall(ballSpacing.current, balls.at(-1))) {
+        world.balls = addNewBall(balls);
+        createNextBallPosition(ballSpacing);
     }
 
     if (hasBallLeftScreen(balls, screen)) {
         balls.shift();
-        gameState.lives--;
+        gameState.lives.pop();
     }
 
     return world;
 };
 
-module.exports = { create, draw, update };
+const removeBall = (balls) => balls.shift();
+
+module.exports = { create, draw, update, removeBall };
