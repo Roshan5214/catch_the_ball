@@ -16,43 +16,45 @@ const { didBallFallInBucket } = require("./collision");
 const running = () => !r.WindowShouldClose();
 
 const setup = () => {
-    const [WIDTH, HEIGHT, TITLE, FPS] = [400, 400, "CATCH THE BALL", 60];
+    const screen = {
+        width: 400,
+        height: 400,
+        title: "CATCH THE BALL",
+        fps: 60,
+    };
 
     r.SetTraceLogLevel(r.LOG_NONE);
-    r.InitWindow(WIDTH, HEIGHT, TITLE);
-    r.SetTargetFPS(FPS);
+    r.InitWindow(screen.width, screen.height, screen.title);
+    r.SetTargetFPS(screen.fps);
 
-    const ballX = r.GetRandomValue(100, 300);
-    const ballY = -5;
-    const balls = [createBall(ballX, ballY)];
+    const balls = [createBall()];
 
-    const bucket = createBucket(50, 350);
+    const bucket = createBucket();
 
     return {
-        screen: { WIDTH, HEIGHT, TITLE, FPS },
+        screen,
         balls,
         bucket,
-        isGameOver: false,
-        score: 0,
-        ballsFallDown: 3,
+        gameState: { isGameOver: false, score: 0, lives: 3 },
         gap: { min: 150, max: 200, next: 160 },
-        ballVelocity: 3,
         bgColor: { r: 23, g: 26, b: 53, a: 255 },
     };
 };
 
 const update = (world) => {
-    if (world.isGameOver) return;
+    const { gameState } = world;
+
+    if (gameState.isGameOver) return;
 
     updateBalls(world);
 
-    if (world.ballsFallDown === 0) world.isGameOver = true;
+    if (gameState.lives === 0) gameState.isGameOver = true;
 
     if (r.IsKeyDown(r.KEY_LEFT)) updateBucket(world, moveLeft);
     if (r.IsKeyDown(r.KEY_RIGHT)) updateBucket(world, moveRight);
 
     if (didBallFallInBucket(world.balls[0], world.bucket)) {
-        world.score += 1;
+        gameState.score += 1;
         world.balls.shift();
     }
 };
@@ -74,11 +76,11 @@ const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(world.bgColor);
 
-    drawBalls(world);
-    drawBucket(world);
+    drawBalls(world.balls);
+    drawBucket(world.bucket);
 
-    drawScore(world.score);
-    if (world.isGameOver) drawGameOver();
+    drawScore(world.gameState.score);
+    if (world.gameState.isGameOver) drawGameOver();
 
     r.EndDrawing();
 };

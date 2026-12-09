@@ -1,9 +1,9 @@
 const r = require("raylib");
 
-const create = (x, y) => {
+const create = () => {
     return {
-        x,
-        y,
+        x: r.GetRandomValue(50, 350),
+        y: 350,
         radius: 50,
         startAngle: 270,
         endAngle: 450,
@@ -13,7 +13,7 @@ const create = (x, y) => {
     };
 };
 
-const draw = ({ bucket }) => {
+const draw = (bucket) => {
     const { radius, startAngle, endAngle, segments, color } = bucket;
 
     r.DrawCircleSector(bucket, radius, startAngle, endAngle, segments, color);
@@ -22,7 +22,7 @@ const draw = ({ bucket }) => {
 const moveLeft = ({ x, radius, velocity }) =>
     x - velocity <= 0 + radius ? x : x - velocity;
 
-const moveRight = ({ x, radius, velocity }, { WIDTH: screenWidth }) =>
+const moveRight = ({ x, radius, velocity }, { width: screenWidth }) =>
     x + velocity >= screenWidth - radius ? x : x + velocity;
 
 const update = ({ bucket, screen }, action) => {

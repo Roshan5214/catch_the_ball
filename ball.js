@@ -1,33 +1,32 @@
 const r = require("raylib");
 
-const create = (x, y) => ({
-    x,
-    y,
+const create = () => ({
+    x: r.GetRandomValue(100, 300),
+    y: -5,
     radius: 10,
     color: { r: 6, g: 214, b: 160, a: 255 },
+    velocity: 3,
 });
 
-const draw = ({ balls }) => {
+const draw = (balls) => {
     balls.forEach((ball) => r.DrawCircleV(ball, ball.radius, ball.color));
 };
 
 const dropBall = (balls) => {
-    const x = r.GetRandomValue(100, 300);
-    const y = -5;
-    const newBall = create(x, y);
+    const newBall = create();
 
     return [...balls, newBall];
 };
 
 const shouldABallBeDropped = (gap, { y = 0 }) => gap - y <= 0;
 
-const hasBallLeftScreen = ([{ y, radius }], { HEIGHT: screenHeight }) =>
-    y - radius > screenHeight;
+const hasBallLeftScreen = ([ball], { height: screenHeight }) =>
+    ball.y - ball.radius > screenHeight;
 
 const update = (world) => {
-    const { balls, screen, gap, ballVelocity } = world;
+    const { balls, screen, gap, gameState } = world;
 
-    balls.forEach((ball) => (ball.y += ballVelocity));
+    balls.forEach((ball) => (ball.y += ball.velocity));
 
     if (shouldABallBeDropped(gap.next, balls.at(-1))) {
         world.balls = dropBall(balls);
@@ -36,7 +35,7 @@ const update = (world) => {
 
     if (hasBallLeftScreen(balls, screen)) {
         balls.shift();
-        world.ballsFallDown--;
+        gameState.lives--;
     }
 
     return world;
