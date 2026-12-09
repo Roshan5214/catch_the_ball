@@ -1,29 +1,51 @@
+const assert = require("node:assert");
+const { describe, it } = require("node:test");
 const { didBallFallInBucket } = require("./collision");
 
-const test = (message, expected, input) => {
-    const [ball, bucket] = input;
-    const actual = didBallFallInBucket(ball, bucket);
-    const isPassed = actual === expected ? "✅" : "❌";
-    console.log(`${isPassed} | ${message}`);
-};
-
-test("Ball fell in the bucket", true, [
-    { x: 350, y: 360, radius: 10 },
-    { x: 350, y: 350, radius: 50 },
-]);
-test("Ball fell out of the bucket", false, [
-    { x: 300, y: 360, radius: 10 },
-    { x: 350, y: 350, radius: 50 },
-]);
-test("Ball is about to fall in the bucket", false, [
-    { x: 350, y: 350, radius: 10 },
-    { x: 350, y: 350, radius: 50 },
-]);
-test("Ball is in air", false, [
-    { x: 350, y: 200, radius: 10 },
-    { x: 350, y: 350, radius: 50 },
-]);
-test("Ball is under the bucket", false, [
-    { x: 350, y: 450, radius: 10 },
-    { x: 350, y: 350, radius: 50 },
-]);
+describe("Did ball fall in bucket", () => {
+    it("Ball fell in the bucket", () => {
+        assert.strictEqual(
+            didBallFallInBucket(
+                { x: 350, y: 360, radius: 10 },
+                { x: 350, y: 350, radius: 50 },
+            ),
+            true,
+        );
+    });
+    it("Ball fell out of the bucket", () => {
+        assert.strictEqual(
+            didBallFallInBucket(
+                { x: 300, y: 360, radius: 10 },
+                { x: 350, y: 350, radius: 50 },
+            ),
+            false,
+        );
+    });
+    it("Ball is about to fall in the bucket", () => {
+        assert.strictEqual(
+            didBallFallInBucket(
+                { x: 350, y: 350, radius: 10 },
+                { x: 350, y: 350, radius: 50 },
+            ),
+            false,
+        );
+    });
+    it("Ball is in air", () => {
+        assert.strictEqual(
+            didBallFallInBucket(
+                { x: 350, y: 200, radius: 10 },
+                { x: 350, y: 350, radius: 50 },
+            ),
+            false,
+        );
+    });
+    it("Ball is under the bucket", () => {
+        assert.strictEqual(
+            didBallFallInBucket(
+                { x: 350, y: 450, radius: 10 },
+                { x: 350, y: 350, radius: 50 },
+            ),
+            false,
+        );
+    });
+});
