@@ -36,7 +36,7 @@ const setup = () => {
         balls,
         bucket,
         gameState: { isGameOver: false, score: 0, lives: 3 },
-        gap: { min: 150, max: 200, next: 160 },
+        gap: { min: 150, max: 200, current: 160 },
         bgColor: { r: 23, g: 26, b: 53, a: 255 },
     };
 };

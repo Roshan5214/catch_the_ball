@@ -28,9 +28,9 @@ const update = (world) => {
 
     balls.forEach((ball) => (ball.y += ball.velocity));
 
-    if (shouldABallBeDropped(gap.next, balls.at(-1))) {
+    if (shouldABallBeDropped(gap.current, balls.at(-1))) {
         world.balls = dropBall(balls);
-        gap.next = r.GetRandomValue(gap.min, gap.max);
+        gap.current = r.GetRandomValue(gap.min, gap.max);
     }
 
     if (hasBallLeftScreen(balls, screen)) {
